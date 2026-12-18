@@ -30,7 +30,7 @@ export default {
         chip: ['0.625rem', { lineHeight: '1' }],
       },
       keyframes: { caret: { '50%': { opacity: '0' } } },
-      animation: { caret: 'caret 1s step-end infinite' },
+      animation: { caret: 'caret 1s step-end 5' },
       backgroundImage: {
         ember: 'linear-gradient(to bottom, #0A0A0A 0%, #0A0A0A 8%, #FF4500 68%, #FFD98A 100%)',
       },

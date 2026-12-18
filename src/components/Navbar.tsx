@@ -6,7 +6,13 @@ export interface NavAction {
   onClick: () => void;
 }
 
-export function Navbar({ links, primary }: { links: NavAction[]; primary: NavAction }) {
+interface Props {
+  links: NavAction[];
+  primary: NavAction;
+  onHome: () => void;
+}
+
+export function Navbar({ links, primary, onHome }: Props) {
   const [open, setOpen] = useState(false);
   const item = (link: NavAction) => (
     <button
@@ -25,9 +31,9 @@ export function Navbar({ links, primary }: { links: NavAction[]; primary: NavAct
   return (
     <nav aria-label="Main" className="sticky top-0 z-10 border-b border-white/5 bg-bg/90 backdrop-blur">
       <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-2 px-4 py-2 md:grid-cols-[1fr_auto_1fr]">
-        <p className="text-lg font-semibold tracking-tight">
+        <button type="button" aria-label="Back to the opening page" onClick={onHome} className="min-h-11 justify-self-start text-lg font-semibold tracking-tight">
           <span aria-hidden className="text-accent">✳ </span>slate
-        </p>
+        </button>
         <div className="hidden gap-1 md:flex">{links.map(item)}</div>
         <div className="flex justify-end gap-2">
           <button type="button" className={buttons.dark} onClick={primary.onClick}>{primary.label}</button>

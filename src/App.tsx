@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Editor } from './components/Editor';
 import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
+import { Intro } from './components/Intro';
 import { Navbar } from './components/Navbar';
 import { PrintSheet } from './components/PrintSheet';
+import { ShootCard } from './components/ShootCard';
 import { Timeline } from './components/Timeline';
 import { buttons, Divider, EmptyState } from './components/ui';
 import { sampleSheet } from './lib/sample';
@@ -17,6 +18,11 @@ type Notice = { message: string; link?: string } | null;
 const scrollTo = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 export default function App() {
+  const [started, setStarted] = useState(false);
+  const start = useCallback(() => {
+    window.scrollTo(0, 0);
+    setStarted(true);
+  }, []);
   const [sheet, setSheet] = useState(loadSheet);
   const [editing, setEditing] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
@@ -76,16 +82,25 @@ export default function App() {
       : { label: editing ? 'Done' : 'Edit', onClick: () => setEditing(!editing) };
 
   const links = [
-    { label: isEditing ? 'Shoot day' : 'Overview', onClick: scrollTo(isEditing ? 'shoot-day' : 'shoot-details') },
+    { label: isEditing ? 'Shoot day' : 'Overview', onClick: isEditing ? scrollTo('shoot-day') : () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
     { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
     { label: 'Share', onClick: share },
     { label: 'Print', onClick: print },
   ];
 
+  if (!started) {
+    return (
+      <>
+        <Intro onContinue={start} />
+        <PrintSheet sheet={current} />
+      </>
+    );
+  }
+
   return (
     <>
       <div className="print:hidden">
-        <Navbar links={links} primary={primary} />
+        <Navbar links={links} primary={primary} onHome={() => setStarted(false)} />
         <main>
           {shared && !shared.sheet ? (
             <div className="mx-auto max-w-xl px-4 py-24">
@@ -96,7 +111,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              <Hero day={current.day} intro={!isEditing} showCard={isEditing || !isEmptySheet(current)} />
+              {(isEditing || !isEmptySheet(current)) ? <ShootCard day={current.day} /> : <div className="h-4" />}
 
               {shared && (
                 <div className="mx-auto mb-8 flex max-w-xl flex-col items-center gap-3 px-4 text-center">
