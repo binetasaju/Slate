@@ -32,7 +32,7 @@ export function Intro({ onContinue }: { onContinue: () => void }) {
     >
       <TypedTitle text="Slate" />
       <p className="mt-4 max-w-sm text-base text-muted sm:text-lg">
-        Your shoot day on one page: scenes, cast and call times, shared by link.
+        Know where to be, and when.
       </p>
       <button type="button" className="mt-10 min-h-11 animate-pulse rounded-full bg-pill px-5 text-sm font-semibold motion-reduce:animate-none">
         Press any key or tap to continue <span aria-hidden className="text-accent">→</span>
