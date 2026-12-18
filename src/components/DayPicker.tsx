@@ -19,7 +19,7 @@ export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onAdd }
       // Same width and padding as what sits below, so the edges line up.
       className={`mx-auto flex flex-wrap items-center justify-end gap-2 pt-4 ${wide ? 'max-w-5xl px-5' : 'max-w-3xl px-4'}`}
     >
-      <ul className="-mx-1 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 sm:basis-0 sm:grow">
+      <ul className="-mx-1 flex min-w-0 basis-[calc(100%+0.5rem)] gap-2 overflow-x-auto p-1 sm:basis-0 sm:grow">
         {book.days.map(({ id, sheet }, i) => (
           <li key={id} className="shrink-0">
             <button
