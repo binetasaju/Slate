@@ -76,7 +76,7 @@ export function ItemEditor<T extends Record<keyof T, string>>(props: Props<T>) {
   });
 
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20 rounded-card bg-card p-4 sm:p-6">
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20 rounded-card bg-card p-5 sm:p-6">
       <form id={`${id}-form`} noValidate onSubmit={submit}>
         <h2 id={`${id}-heading`} className="text-lg font-semibold">{editingId ? `Edit ${noun}` : `Add ${noun}`}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">{fields(bind)}</div>

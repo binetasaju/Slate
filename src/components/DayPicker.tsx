@@ -4,22 +4,27 @@ import { buttons } from './ui';
 
 interface Props {
   book: Book;
+  /** Matches the wider two-column editor. */
+  wide?: boolean;
   onSelect: (id: string) => void;
   onAdd: () => void;
   onDelete: () => void;
 }
 
-export function DayPicker({ book, onSelect, onAdd, onDelete }: Props) {
+export function DayPicker({ book, wide, onSelect, onAdd, onDelete }: Props) {
   return (
-    <section aria-label="Shoot days" className="mx-auto max-w-3xl px-4 pt-4">
-      <ul className="flex gap-2 overflow-x-auto p-1">
+    <section
+      aria-label="Shoot days"
+      className={`mx-auto flex items-center gap-2 px-4 pt-4 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}
+    >
+      <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
         {book.days.map(({ id, sheet }, i) => (
           <li key={id} className="shrink-0">
             <button
               type="button"
               aria-current={id === book.activeId ? 'true' : undefined}
               onClick={() => onSelect(id)}
-              className={`min-h-11 max-w-56 rounded-field px-4 py-2 text-left transition ${
+              className={`h-full min-h-12 max-w-48 rounded-field px-4 py-2 text-left transition ${
                 id === book.activeId ? 'bg-accent text-bg' : 'bg-pill hover:bg-canvas'
               }`}
             >
@@ -28,11 +33,13 @@ export function DayPicker({ book, onSelect, onAdd, onDelete }: Props) {
             </button>
           </li>
         ))}
+        <li className="shrink-0">
+          <button type="button" className={`${buttons.ghost} h-full min-h-12 border border-dashed border-white/15`} onClick={onAdd}>
+            + New day
+          </button>
+        </li>
       </ul>
-      <div className="flex justify-between gap-2">
-        <button type="button" className={buttons.ghost} onClick={onAdd}>+ New shoot day</button>
-        <button type="button" className={buttons.ghost} onClick={onDelete}>Delete this day</button>
-      </div>
+      <button type="button" className={`${buttons.ghost} shrink-0`} onClick={onDelete}>Delete day</button>
     </section>
   );
 }

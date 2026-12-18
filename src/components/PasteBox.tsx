@@ -15,9 +15,12 @@ export function PasteBox({ count, onAdd }: { count: number; onAdd: (scenes: Scen
   };
 
   return (
-    <section aria-labelledby="paste-heading" className="rounded-card bg-card p-4 sm:p-6">
-      <h2 id="paste-heading" className="text-lg font-semibold">Paste a scene list</h2>
-      <p id="paste-help" className="mt-1 text-sm text-muted">
+    <details className="group rounded-card bg-card p-5 sm:p-6">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold">
+        <span id="paste-heading">Paste a scene list</span>
+        <span aria-hidden className="text-accent transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <p id="paste-help" className="mt-3 text-sm text-muted">
         One scene per line, starting with the scene number. Nothing is added until you confirm.
       </p>
       <textarea
@@ -58,6 +61,6 @@ export function PasteBox({ count, onAdd }: { count: number; onAdd: (scenes: Scen
           </button>
         </div>
       )}
-    </section>
+    </details>
   );
 }

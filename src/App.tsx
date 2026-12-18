@@ -152,6 +152,7 @@ export default function App() {
               {!shared && (book.days.length > 1 || !isEmptySheet(sheet)) && (
                 <DayPicker
                   book={book}
+                  wide={isEditing}
                   onSelect={(activeId) => setBook({ ...book, activeId })}
                   onAdd={newDay}
                   onDelete={deleteDay}
@@ -187,20 +188,28 @@ export default function App() {
               )}
 
               {isEditing ? (
-                <div className="mx-auto max-w-6xl px-4 pt-3">
-                  <div className="grid items-start gap-4 lg:grid-cols-2">
+                <div className="mx-auto max-w-5xl px-5 pt-4">
+                  <div className="grid items-start gap-6 lg:grid-cols-2">
                     <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} editRequest={editRequest} onEditStarted={clearEditRequest} />
                     {/* After the form in the page, so phones show the form first. */}
                     <section
                       aria-label="Preview"
                       className="min-w-0 lg:sticky lg:top-20 lg:order-first lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
                     >
-                      <ShootCard day={sheet.day} compact />
-                      <Timeline sheet={sheet} compact actions={rowActions} />
+                      {isEmptySheet(sheet) ? (
+                        <EmptyState title="Your call sheet will appear here">Start typing to see it.</EmptyState>
+                      ) : (
+                        <>
+                          <ShootCard day={sheet.day} compact />
+                          <Timeline sheet={sheet} compact actions={rowActions} />
+                        </>
+                      )}
                     </section>
                   </div>
-                  <div className="mt-6 flex justify-center">
-                    <button type="button" className={`${buttons.primary} w-full sm:w-64`} onClick={print}>Print</button>
+                  <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
+                    <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
+                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
+                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={showTutorial}>How to create</button>
                   </div>
                 </div>
               ) : (
@@ -209,15 +218,19 @@ export default function App() {
             </>
           )}
         </main>
-        <Divider />
-        <Footer
-          title={current.day.title}
-          onShare={share}
-          onPrint={print}
-          onHelp={shared ? undefined : showTutorial}
-          onNewDay={shared ? undefined : newDay}
-        />
-
+        {!isEditing && (
+          <>
+            <Divider />
+            <Footer
+              title={current.day.title}
+              onShare={share}
+              onPrint={print}
+              onHelp={shared ? undefined : showTutorial}
+              onNewDay={shared ? undefined : newDay}
+            />
+    
+          </>
+        )}
         </div>
 
         {tutorial && isEditing && <Tutorial onClose={closeTutorial} />}
