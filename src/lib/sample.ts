@@ -7,6 +7,7 @@ function isoTomorrow(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** A filled-in sheet for the tests. */
 export function sampleSheet(): Sheet {
   return {
     day: { title: 'The Long Night', date: isoTomorrow(), location: 'Stage 4, Riverside Studios', callTime: '07:00' },

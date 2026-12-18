@@ -6,8 +6,8 @@ import { Navbar } from './components/Navbar';
 import { PrintSheet } from './components/PrintSheet';
 import { ShootCard } from './components/ShootCard';
 import { Timeline } from './components/Timeline';
+import { Tutorial } from './components/Tutorial';
 import { buttons, Divider, EmptyState } from './components/ui';
-import { sampleSheet } from './lib/sample';
 import { shareUrl } from './lib/share';
 import { emptySheet, isEmptySheet } from './lib/sheet';
 import { loadSheet, saveSheet } from './lib/storage';
@@ -28,6 +28,8 @@ export default function App() {
   const [saveFailed, setSaveFailed] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [shared, leaveShared] = useSharedSheet();
+  const [tutorial, setTutorial] = useState(false);
+  const closeTutorial = useCallback(() => setTutorial(false), []);
 
   const current = shared?.sheet ?? sheet;
   const isEditing = editing && !shared;
@@ -48,8 +50,9 @@ export default function App() {
   const mayReplace = () =>
     isEmptySheet(sheet) || window.confirm('This replaces the sheet saved in this browser. Continue?');
 
-  const loadSample = () => {
-    if (mayReplace()) setSheet(sampleSheet());
+  const showTutorial = () => {
+    setEditing(true);
+    setTutorial(true);
   };
 
   const newSheet = () => {
@@ -109,7 +112,10 @@ export default function App() {
     <>
       <div className="overflow-x-clip print:hidden">
         <div className="motion-safe:animate-page-in">
-        <Navbar links={links} primary={primary} onHome={() => setStarted(false)} />
+        <Navbar links={links} primary={primary} onHome={() => {
+          setTutorial(false);
+          setStarted(false);
+        }} />
         <main>
           {shared && !shared.sheet ? (
             <div className="mx-auto max-w-xl px-4 py-24">
@@ -139,10 +145,10 @@ export default function App() {
               {!shared && !isEditing && isEmptySheet(sheet) && (
                 <div className="mx-auto mb-8 max-w-xl px-4">
                   <EmptyState title="Start your slate">
-                    <p>Add your shoot day, scenes and cast, or try an example.</p>
+                    <p>Add your shoot day, scenes and cast.</p>
                     <div className="mt-4 flex justify-center gap-2">
                       <button type="button" className={buttons.primary} onClick={() => setEditing(true)}>Start editing</button>
-                      <button type="button" className={buttons.dark} onClick={loadSample}>Load sample</button>
+                      <button type="button" className={buttons.dark} onClick={showTutorial}>How to create</button>
                     </div>
                   </EmptyState>
                 </div>
@@ -161,13 +167,15 @@ export default function App() {
           title={current.day.title}
           onShare={share}
           onPrint={print}
-          onLoadSample={shared ? undefined : loadSample}
+          onHelp={shared ? undefined : showTutorial}
           onNewSheet={shared ? undefined : newSheet}
         />
 
         </div>
 
-        <div aria-live="polite" className="fixed inset-x-0 bottom-4 z-20 flex justify-center px-4">
+        {tutorial && isEditing && <Tutorial onClose={closeTutorial} />}
+
+        <div aria-live="polite" className="fixed inset-x-0 bottom-4 z-30 flex justify-center px-4">
           {notice && (
             <div className="w-full max-w-md rounded-card bg-pill p-3 shadow-2xl ring-1 ring-white/10">
               <div className="flex items-center justify-between gap-3">

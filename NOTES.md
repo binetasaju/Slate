@@ -17,7 +17,7 @@
 - **Shoot day autosaves as you type** and flags missing required fields. Scenes and cast save on submit, after validation.
 - **24h times** everywhere on screen. Native date and time inputs follow the device's own format.
 - **Dark text on orange** (active pill, primary buttons): white on #FF4500 is only about 3.4:1.
-- **One sheet per browser.** "New sheet", "Edit a copy" and "Load sample" ask before replacing a non-empty sheet.
+- **One sheet per browser.** "New sheet", "Edit a copy" ask before replacing a non-empty sheet.
 - **Shared view never writes to storage**, so opening someone's link cannot overwrite your sheet.
 - **Share is blocked only for a completely empty sheet**; partial sheets are still useful to send.
 - **Print uses its own table layout** instead of restyling the cards, so it fits one A4 page for a normal day.
@@ -31,3 +31,4 @@
 - DAY/NIGHT is a tag only when it stands as its own segment ("Night shift" stays in the description).
 - **The opening screen is its own page**: any key or tap replaces it with the call sheet (no scrolling between them). The logo goes back to it.
 - **Renamed to Slate** (titles, logo, tab, print). Taps count as well as keys, since phones have no keys.
+- **Replaced "Load sample" with a "How to create" tutorial**: the sample was saved as the user's own data, which was unwanted.
