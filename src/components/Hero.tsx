@@ -1,5 +1,6 @@
 import { formatDate } from '../lib/time';
 import type { ShootDay } from '../types';
+import { TypedTitle } from './TypedTitle';
 
 /** `intro` gives the app name a whole screen of its own before the shoot day card. */
 export function Hero({ day, intro }: { day: ShootDay; intro: boolean }) {
@@ -16,7 +17,7 @@ export function Hero({ day, intro }: { day: ShootDay; intro: boolean }) {
           intro ? 'min-h-[calc(100vh-61px)] min-h-[calc(100svh-61px)]' : 'py-12 sm:py-20'
         }`}
       >
-        <h1 className="text-hero font-medium">Call Sheet</h1>
+        <TypedTitle text="Slate" />
         {intro && (
           <button
             type="button"
