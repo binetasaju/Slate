@@ -37,7 +37,9 @@ export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onAdd }
         ))}
       </ul>
       <button type="button" className={`${buttons.dark} shrink-0`} onClick={onToggleEdit}>{editing ? 'Done' : 'Edit'}</button>
-      <button type="button" className={`${buttons.dark} shrink-0`} onClick={onAdd}>New shoot day</button>
+      {!editing && (
+        <button type="button" className={`${buttons.dark} shrink-0`} onClick={onAdd}>New shoot day</button>
+      )}
     </section>
   );
 }
