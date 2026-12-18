@@ -1,23 +1,34 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { TypedTitle } from './TypedTitle';
 
 /** The opening page. Any key, click or tap replaces it with the call sheet. */
 export function Intro({ onContinue }: { onContinue: () => void }) {
+  const [leaving, setLeaving] = useState(false);
+  const leave = useCallback(() => setLeaving(true), []);
+
+  // Matches the page-out animation. A timer, so it still fires with motion turned off.
+  useEffect(() => {
+    if (!leaving) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = setTimeout(onContinue, still ? 0 : 300);
+    return () => clearTimeout(timer);
+  }, [leaving, onContinue]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // Leave Tab and shortcuts such as Ctrl+R alone.
       if (e.ctrlKey || e.metaKey || e.altKey || ['Tab', 'Shift', 'Escape'].includes(e.key)) return;
       e.preventDefault();
-      onContinue();
+      leave();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onContinue]);
+  }, [leave]);
 
   return (
     <main
-      onClick={onContinue}
-      className="flex min-h-screen min-h-[100svh] cursor-pointer flex-col items-center justify-center px-4 text-center print:hidden"
+      onClick={leave}
+      className={`${leaving ? 'motion-safe:animate-page-out' : 'motion-safe:animate-fade-in'} flex min-h-screen min-h-[100svh] cursor-pointer flex-col items-center justify-center px-4 text-center print:hidden`}
     >
       <TypedTitle text="Slate" />
       <p className="mt-4 max-w-sm text-base text-muted sm:text-lg">

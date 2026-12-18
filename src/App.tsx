@@ -99,7 +99,8 @@ export default function App() {
 
   return (
     <>
-      <div className="print:hidden">
+      <div className="overflow-x-clip print:hidden">
+        <div className="motion-safe:animate-page-in">
         <Navbar links={links} primary={primary} onHome={() => setStarted(false)} />
         <main>
           {shared && !shared.sheet ? (
@@ -154,6 +155,8 @@ export default function App() {
           onPrint={print}
           onLoadSample={shared ? undefined : loadSample}
         />
+
+        </div>
 
         <div aria-live="polite" className="fixed inset-x-0 bottom-4 z-20 flex justify-center px-4">
           {notice && (
