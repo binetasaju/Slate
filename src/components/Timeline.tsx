@@ -41,13 +41,13 @@ function Card({ item }: { item: TimelineItem }) {
   );
 }
 
-export function Timeline({ sheet }: { sheet: Sheet }) {
+export function Timeline({ sheet, compact }: { sheet: Sheet; compact?: boolean }) {
   const [filter, setFilter] = useState<Filter>('all');
   const items = buildTimeline(sheet, filter);
   const { callTime } = sheet.day;
 
   return (
-    <section id="timeline" aria-labelledby="timeline-heading" className="mx-auto max-w-5xl scroll-mt-20 px-4">
+    <section id="timeline" aria-labelledby="timeline-heading" className={compact ? 'scroll-mt-20' : 'mx-auto max-w-5xl scroll-mt-20 px-4'}>
       <h2 id="timeline-heading" className="sr-only">Timeline</h2>
       <div role="group" aria-label="Filter timeline" className="flex justify-center gap-2">
         {FILTERS.map(({ value, label }) => (
@@ -73,7 +73,7 @@ export function Timeline({ sheet }: { sheet: Sheet }) {
       )}
 
       {items.length ? (
-        <ol className="mt-4 grid gap-4 md:grid-cols-3">
+        <ol className={`mt-4 grid gap-4 ${compact ? 'sm:grid-cols-2' : 'md:grid-cols-3'}`}>
           {items.map((item) => (
             <Card key={`${item.kind}-${item.id}`} item={item} />
           ))}

@@ -10,7 +10,7 @@ const blankCast: CastInput = { name: '', character: '', callTime: '' };
 
 export function Editor({ sheet, onChange }: { sheet: Sheet; onChange: (sheet: Sheet) => void }) {
   return (
-    <div className="mx-auto max-w-3xl space-y-4 px-4">
+    <div className="min-w-0 space-y-4">
       <ShootDayForm day={sheet.day} onChange={(day) => onChange({ ...sheet, day })} />
 
       <ItemEditor<SceneInput>

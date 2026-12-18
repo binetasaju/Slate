@@ -32,3 +32,4 @@
 - **The opening screen is its own page**: any key or tap replaces it with the call sheet (no scrolling between them). The logo goes back to it.
 - **Renamed to Slate** (titles, logo, tab, print). Taps count as well as keys, since phones have no keys.
 - **Replaced "Load sample" with a "How to create" tutorial**: the sample was saved as the user's own data, which was unwanted.
+- **Edit mode is two columns** on wide screens (live preview left, form right) with Print below; phones stack them, form first.

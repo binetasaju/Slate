@@ -142,7 +142,7 @@ export default function App() {
                 />
               )}
 
-              {(isEditing || !isEmptySheet(current)) ? <ShootCard day={current.day} /> : <div className="h-4" />}
+              {!isEditing && (isEmptySheet(current) ? <div className="h-4" /> : <ShootCard day={current.day} />)}
 
               {shared && (
                 <div className="mx-auto mb-8 flex max-w-xl flex-col items-center gap-3 px-4 text-center">
@@ -171,7 +171,22 @@ export default function App() {
               )}
 
               {isEditing ? (
-                <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} />
+                <div className="mx-auto max-w-6xl px-4 pt-3">
+                  <div className="grid items-start gap-4 lg:grid-cols-2">
+                    <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} />
+                    {/* After the form in the page, so phones show the form first. */}
+                    <section
+                      aria-label="Preview"
+                      className="min-w-0 lg:sticky lg:top-20 lg:order-first lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
+                    >
+                      <ShootCard day={sheet.day} compact />
+                      <Timeline sheet={sheet} compact />
+                    </section>
+                  </div>
+                  <div className="mt-6 flex justify-center">
+                    <button type="button" className={`${buttons.primary} w-full sm:w-64`} onClick={print}>Print</button>
+                  </div>
+                </div>
               ) : (
                 (shared || !isEmptySheet(sheet)) && <Timeline sheet={current} />
               )}

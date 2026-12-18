@@ -44,7 +44,7 @@ export function Tutorial({ onClose }: { onClose: () => void }) {
     <div
       role="dialog"
       aria-labelledby="tutorial-title"
-      className="fixed inset-x-4 bottom-4 z-20 mx-auto max-w-sm rounded-card bg-pill p-4 shadow-2xl ring-1 ring-accent/60 motion-safe:animate-fade-in sm:left-auto sm:mx-0"
+      className="fixed inset-x-4 bottom-4 z-20 mx-auto max-w-sm rounded-card bg-pill p-4 shadow-2xl ring-1 ring-accent/60 motion-safe:animate-fade-in sm:right-auto sm:mx-0"
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-meta font-semibold uppercase tracking-widest text-chip-text">
