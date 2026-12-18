@@ -1,21 +1,26 @@
-import type { Sheet } from '../types';
-import { emptySheet, toSheet } from './sheet';
+import { newBook, toBook, type Book } from './book';
+import { toSheet } from './sheet';
 
-const KEY = 'call-sheet:v1';
+const KEY = 'call-sheet:v2';
+/** The single-sheet format used before multiple shoot days. */
+const OLD_KEY = 'call-sheet:v1';
 
-export function loadSheet(): Sheet {
+function read(key: string): unknown {
   try {
-    const raw = localStorage.getItem(KEY);
-    return (raw && toSheet(JSON.parse(raw))) || emptySheet();
+    return JSON.parse(localStorage.getItem(key) ?? 'null');
   } catch {
-    return emptySheet();
+    return null;
   }
 }
 
+export function loadBook(): Book {
+  return toBook(read(KEY)) ?? newBook(toSheet(read(OLD_KEY)) ?? undefined);
+}
+
 /** Returns false when the browser refuses to store (private mode, quota). */
-export function saveSheet(sheet: Sheet): boolean {
+export function saveBook(book: Book): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify(sheet));
+    localStorage.setItem(KEY, JSON.stringify(book));
     return true;
   } catch {
     return false;

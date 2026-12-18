@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { DayPicker } from './components/DayPicker';
 import { Editor } from './components/Editor';
 import { Footer } from './components/Footer';
 import { Intro } from './components/Intro';
@@ -8,9 +9,10 @@ import { ShootCard } from './components/ShootCard';
 import { Timeline } from './components/Timeline';
 import { Tutorial } from './components/Tutorial';
 import { buttons, Divider, EmptyState } from './components/ui';
+import { activeSheet, addDay, removeActive, updateActive } from './lib/book';
 import { shareUrl } from './lib/share';
-import { emptySheet, isEmptySheet } from './lib/sheet';
-import { loadSheet, saveSheet } from './lib/storage';
+import { isEmptySheet } from './lib/sheet';
+import { loadBook, saveBook } from './lib/storage';
 import { useSharedSheet } from './lib/useSharedSheet';
 
 type Notice = { message: string; link?: string } | null;
@@ -23,7 +25,8 @@ export default function App() {
     window.scrollTo(0, 0);
     setStarted(true);
   }, []);
-  const [sheet, setSheet] = useState(loadSheet);
+  const [book, setBook] = useState(loadBook);
+  const sheet = activeSheet(book);
   const [editing, setEditing] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -35,8 +38,8 @@ export default function App() {
   const isEditing = editing && !shared;
 
   useEffect(() => {
-    setSaveFailed(!saveSheet(sheet));
-  }, [sheet]);
+    setSaveFailed(!saveBook(book));
+  }, [book]);
 
   useEffect(() => setNotice(null), [shared]);
 
@@ -47,24 +50,28 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [notice]);
 
-  const mayReplace = () =>
-    isEmptySheet(sheet) || window.confirm('This replaces the sheet saved in this browser. Continue?');
-
   const showTutorial = () => {
     setEditing(true);
     setTutorial(true);
   };
 
-  const newSheet = () => {
-    if (!mayReplace()) return;
-    setSheet(emptySheet());
+  const newDay = () => {
+    setBook(addDay(book));
     setEditing(true);
     window.scrollTo(0, 0);
   };
 
+  const deleteDay = () => {
+    const name = sheet.day.title || 'this shoot day';
+    if (window.confirm(`Delete "${name}" with its scenes and cast? This cannot be undone.`)) {
+      setBook(removeActive(book));
+    }
+  };
+
+  // A shared sheet is added alongside your own days, never over them.
   const copyToMine = () => {
-    if (!shared?.sheet || !mayReplace()) return;
-    setSheet(shared.sheet);
+    if (!shared?.sheet) return;
+    setBook(addDay(book, shared.sheet));
     leaveShared();
     setEditing(true);
   };
@@ -96,7 +103,7 @@ export default function App() {
     { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
     { label: 'Share', onClick: share },
     { label: 'Print', onClick: print },
-    ...(shared ? [] : [{ label: 'New sheet', onClick: newSheet }]),
+    ...(shared ? [] : [{ label: 'New day', onClick: newDay }]),
   ];
 
   if (!started) {
@@ -126,6 +133,15 @@ export default function App() {
             </div>
           ) : (
             <>
+              {!shared && (book.days.length > 1 || !isEmptySheet(sheet)) && (
+                <DayPicker
+                  book={book}
+                  onSelect={(activeId) => setBook({ ...book, activeId })}
+                  onAdd={newDay}
+                  onDelete={deleteDay}
+                />
+              )}
+
               {(isEditing || !isEmptySheet(current)) ? <ShootCard day={current.day} /> : <div className="h-4" />}
 
               {shared && (
@@ -155,7 +171,7 @@ export default function App() {
               )}
 
               {isEditing ? (
-                <Editor sheet={sheet} onChange={setSheet} />
+                <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} />
               ) : (
                 (shared || !isEmptySheet(sheet)) && <Timeline sheet={current} />
               )}
@@ -168,7 +184,7 @@ export default function App() {
           onShare={share}
           onPrint={print}
           onHelp={shared ? undefined : showTutorial}
-          onNewSheet={shared ? undefined : newSheet}
+          onNewDay={shared ? undefined : newDay}
         />
 
         </div>

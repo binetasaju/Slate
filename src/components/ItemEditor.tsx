@@ -43,7 +43,7 @@ export function ItemEditor<T extends Record<keyof T, string>>(props: Props<T>) {
       Object.entries(draft as Record<string, string>).map(([k, v]) => [k, v.trim()]),
     ) as T;
     onChange(
-      // The edited row can vanish underneath the form (e.g. "New sheet").
+      // The edited row can vanish underneath the form (another tab, a day switch).
       items.some((item) => item.id === editingId)
         ? items.map((item) => (item.id === editingId ? { ...trimmed, id: item.id } : item))
         : [...items, { ...trimmed, id: newId() }],
