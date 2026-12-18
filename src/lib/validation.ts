@@ -26,7 +26,6 @@ export function validateDay(day: ShootDay): Errors<ShootDay> {
 export function validateScene(scene: SceneInput): Errors<SceneInput> {
   return prune<SceneInput>({
     number: blank(scene.number) ? 'Scene number is required' : undefined,
-    description: blank(scene.description) ? 'Description is required' : undefined,
     time: !blank(scene.time) && parseTime(scene.time) === null ? 'Enter a valid time' : undefined,
   });
 }

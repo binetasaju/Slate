@@ -59,8 +59,6 @@ function parseLine(line: string): SceneInput | string {
   }
 
   const description = trimEdges(rest).split(SEPARATOR).map(trimEdges).filter(Boolean).join(' - ');
-  if (!description) return 'No description';
-
   return { number: number[1].toUpperCase(), description, time, intExt, dayNight };
 }
 

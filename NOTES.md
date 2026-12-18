@@ -45,3 +45,4 @@
 - **The how-to guide shows itself once**, on a first visit with nothing saved, and has no button (requested). Share-link viewers never see it.
 - **No delete button on a lone blank day**: there is nothing to delete.
 - **A blank first visit shows no day bar or bottom buttons** (requested): they appear once something has been entered.
+- **Scene description is optional** (requested). Only the number is required; an undescribed scene is titled "Scene 12".

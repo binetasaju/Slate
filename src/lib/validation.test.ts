@@ -9,10 +9,11 @@ describe('validation', () => {
     expect(validateDay({ title: 'A', date: '2026-01-02', location: 'B', callTime: '07:00' })).toEqual({});
   });
 
-  it('requires scene number and description; time and tags are optional', () => {
+  it('requires only the scene number', () => {
     const base = { number: '1', description: 'Kitchen', time: '', intExt: '', dayNight: '' } as const;
     expect(validateScene(base)).toEqual({});
-    expect(Object.keys(validateScene({ ...base, number: '', description: '  ' }))).toEqual(['number', 'description']);
+    expect(validateScene({ ...base, description: '' })).toEqual({});
+    expect(Object.keys(validateScene({ ...base, number: '', description: '' }))).toEqual(['number']);
     expect(validateScene({ ...base, time: '99:99' }).time).toBeDefined();
   });
 

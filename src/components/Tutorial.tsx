@@ -10,7 +10,7 @@ const STEPS = [
   {
     target: 'scenes',
     title: 'Add your scenes',
-    text: 'Give each scene a number and short description, then press "Add scene". Time and tags are optional. You can also paste a whole list just below.',
+    text: 'Give each scene a number, then press "Add scene". Description, time and tags are optional. You can also paste a whole list just below.',
   },
   {
     target: 'cast',

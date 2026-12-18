@@ -39,7 +39,7 @@ export function PasteBox({ count, onAdd }: { count: number; onAdd: (scenes: Scen
           <ul className="mt-1 divide-y divide-white/10">
             {scenes.map((s, i) => (
               <li key={i} className="py-2">
-                <p className="break-words text-title">{s.description}</p>
+                <p className="break-words text-title">{s.description || `Scene ${s.number}`}</p>
                 <p className="text-meta text-muted">
                   {[`Scene ${s.number}`, s.time || 'TBC', s.intExt, s.dayNight].filter(Boolean).join(' · ')}
                 </p>

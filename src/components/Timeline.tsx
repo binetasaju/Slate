@@ -17,10 +17,13 @@ export interface RowActions {
 
 function Row({ item, actions }: { item: TimelineItem; actions?: RowActions }) {
   const scene = item.kind === 'scene' ? item.scene : null;
-  const title = item.kind === 'scene' ? item.scene.description : item.member.name;
+  // Without a description the scene number is the title, so it is not repeated below.
+  const title = scene ? scene.description || `Scene ${scene.number}` : item.kind === 'cast' ? item.member.name : '';
   const meta =
     item.kind === 'scene'
-      ? [`Scene ${item.scene.number}`, item.scene.intExt, item.scene.dayNight].filter(Boolean).join(' · ')
+      ? [item.scene.description && `Scene ${item.scene.number}`, item.scene.intExt, item.scene.dayNight]
+          .filter(Boolean)
+          .join(' · ')
       : `Cast call · as ${item.member.character}`;
 
   return (

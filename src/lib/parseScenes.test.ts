@@ -49,8 +49,8 @@ describe('parseScenes', () => {
 
   it('reports lines it cannot use, with line numbers', () => {
     const { scenes, skipped } = parseScenes('1 - Opening\n\nlunch break\n2 - Late - 25:00\n3');
-    expect(scenes).toHaveLength(1);
-    expect(skipped.map((s) => s.line)).toEqual([3, 4, 5]);
+    expect(scenes.map((s) => s.description)).toEqual(['Opening', '']);
+    expect(skipped.map((s) => s.line)).toEqual([3, 4]);
     expect(skipped[1].reason).toContain('25:00');
   });
 });

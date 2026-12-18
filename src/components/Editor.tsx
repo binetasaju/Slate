@@ -35,7 +35,7 @@ export function Editor({ sheet, onChange, editRequest, onEditStarted }: Props) {
           <>
             <Field label="Scene number" {...bind('number')} />
             <Field label="Time (optional)" type="time" {...bind('time')} />
-            <Field label="Short description" className="sm:col-span-2" {...bind('description')} />
+            <Field label="Short description (optional)" className="sm:col-span-2" {...bind('description')} />
             <Select label="INT / EXT" options={['INT', 'EXT', 'INT/EXT']} {...bind('intExt')} />
             <Select label="Day / Night" options={['DAY', 'NIGHT']} {...bind('dayNight')} />
           </>
