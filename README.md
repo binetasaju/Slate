@@ -2,7 +2,7 @@
 
 A tiny call sheet web app for a shoot day. No backend and no sign-in.
 
-**Live demo:** _add your Vercel URL here_
+**Live demo:** https://slate-six-flax.vercel.app
 
 ## What it does
 - Shoot day details: title, date, location, general call time.
