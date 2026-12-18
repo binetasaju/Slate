@@ -44,3 +44,4 @@
 - **"New shoot day" sits beside Edit; "Delete this day" is with the bottom buttons** (requested).
 - **The how-to guide shows itself once**, on a first visit with nothing saved, and has no button (requested). Share-link viewers never see it.
 - **No delete button on a lone blank day**: there is nothing to delete.
+- **A blank first visit shows no day bar or bottom buttons** (requested): they appear once something has been entered.

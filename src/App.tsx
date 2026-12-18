@@ -61,7 +61,7 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  const canDelete = book.days.length > 1 || !isEmptySheet(sheet);
+  const hasContent = book.days.length > 1 || !isEmptySheet(sheet);
 
   const deleteDay = () => {
     const name = sheet.day.title || 'this shoot day';
@@ -131,7 +131,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              {!shared && (
+              {!shared && hasContent && (
                 <DayPicker
                   book={book}
                   wide={isEditing}
@@ -188,13 +188,13 @@ export default function App() {
                       )}
                     </section>
                   </div>
-                  <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
-                    <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
-                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
-                    {canDelete && (
-                      <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
-                    )}
-                  </div>
+                  {hasContent && (
+                    <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
+                      <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
+                      <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
+                        <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 (shared || !isEmptySheet(sheet)) && <Timeline sheet={current} />
@@ -202,14 +202,14 @@ export default function App() {
             </>
           )}
         </main>
-        {!isEditing && (
+        {(shared || (!isEditing && hasContent)) && (
           <>
             <Divider />
             <Footer
               title={current.day.title}
               onShare={share}
               onPrint={print}
-              onDeleteDay={shared || !canDelete ? undefined : deleteDay}
+              onDeleteDay={shared ? undefined : deleteDay}
             />
     
           </>
