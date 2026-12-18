@@ -14,7 +14,7 @@ export function Footer({ title, onShare, onPrint, onDeleteDay, onEdit }: Props) 
   const wordmark = title.trim() || 'Slate';
   // Phones stack one word per line so the letters stay giant; desktop uses one line.
   const longestWord = Math.max(...wordmark.split(/\s+/).map((w) => w.length));
-  const fit = (chars: number, max: number) => `${Math.min(max, Math.max(9, 170 / chars))}vw`;
+  const fit = (chars: number, max: number) => `${Math.min(max, Math.max(9, 130 / chars))}vw`;
   const size = { '--stacked': fit(longestWord, 34), '--inline': fit(wordmark.length, 34) } as CSSProperties;
 
   return (
