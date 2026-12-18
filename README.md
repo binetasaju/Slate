@@ -12,7 +12,7 @@ A tiny call sheet web app for a shoot day. No backend and no sign-in.
 - **Copy share link**: the whole sheet is compressed into the URL, so it opens read-only on any phone.
 - **Print** to a clean one-page table.
 - **Paste a scene list** (`12 - INT. KITCHEN - Maya argues with Dev - 09:30`) with a preview before adding. Plain regex, no AI API.
-- **Load sample** to demo instantly.
+- **Load sample** to demo instantly, and **New sheet** to start over (it asks first).
 
 ## Run
 Needs Node.js 22.12 or newer.
@@ -58,6 +58,6 @@ Stack: Vite, React, TypeScript, Tailwind CSS 3, lz-string, Vitest. Decisions are
 ## What I'd do next
 - Handle night shoots, where 01:00 should sort after 23:00.
 - Multiple sheets, plus "duplicate for tomorrow".
-- A "new sheet" button and undo for delete.
+- Undo for delete and "New sheet".
 - A QR code for the share link.
 - End-to-end tests in CI.

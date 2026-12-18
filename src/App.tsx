@@ -9,7 +9,7 @@ import { Timeline } from './components/Timeline';
 import { buttons, Divider, EmptyState } from './components/ui';
 import { sampleSheet } from './lib/sample';
 import { shareUrl } from './lib/share';
-import { isEmptySheet } from './lib/sheet';
+import { emptySheet, isEmptySheet } from './lib/sheet';
 import { loadSheet, saveSheet } from './lib/storage';
 import { useSharedSheet } from './lib/useSharedSheet';
 
@@ -52,6 +52,13 @@ export default function App() {
     if (mayReplace()) setSheet(sampleSheet());
   };
 
+  const newSheet = () => {
+    if (!mayReplace()) return;
+    setSheet(emptySheet());
+    setEditing(true);
+    window.scrollTo(0, 0);
+  };
+
   const copyToMine = () => {
     if (!shared?.sheet || !mayReplace()) return;
     setSheet(shared.sheet);
@@ -86,6 +93,7 @@ export default function App() {
     { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
     { label: 'Share', onClick: share },
     { label: 'Print', onClick: print },
+    ...(shared ? [] : [{ label: 'New sheet', onClick: newSheet }]),
   ];
 
   if (!started) {
@@ -154,6 +162,7 @@ export default function App() {
           onShare={share}
           onPrint={print}
           onLoadSample={shared ? undefined : loadSample}
+          onNewSheet={shared ? undefined : newSheet}
         />
 
         </div>

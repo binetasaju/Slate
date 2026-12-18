@@ -6,9 +6,10 @@ interface Props {
   onShare: () => void;
   onPrint: () => void;
   onLoadSample?: () => void;
+  onNewSheet?: () => void;
 }
 
-export function Footer({ title, onShare, onPrint, onLoadSample }: Props) {
+export function Footer({ title, onShare, onPrint, onLoadSample, onNewSheet }: Props) {
   const wordmark = title.trim() || 'Slate';
   // Phones stack one word per line so the letters stay giant; desktop uses one line.
   const longestWord = Math.max(...wordmark.split(/\s+/).map((w) => w.length));
@@ -20,6 +21,9 @@ export function Footer({ title, onShare, onPrint, onLoadSample }: Props) {
       <div className="flex flex-wrap justify-center gap-3 px-4 pt-6">
         <button type="button" className={buttons.dark} onClick={onShare}>Copy share link</button>
         <button type="button" className={buttons.dark} onClick={onPrint}>Print</button>
+        {onNewSheet && (
+          <button type="button" className={buttons.dark} onClick={onNewSheet}>New sheet</button>
+        )}
         {onLoadSample && (
           <button type="button" className={buttons.dark} onClick={onLoadSample}>Load sample</button>
         )}

@@ -17,7 +17,7 @@
 - **Shoot day autosaves as you type** and flags missing required fields. Scenes and cast save on submit, after validation.
 - **24h times** everywhere on screen. Native date and time inputs follow the device's own format.
 - **Dark text on orange** (active pill, primary buttons): white on #FF4500 is only about 3.4:1.
-- **One sheet per browser.** "Edit a copy" and "Load sample" ask before replacing a non-empty sheet.
+- **One sheet per browser.** "New sheet", "Edit a copy" and "Load sample" ask before replacing a non-empty sheet.
 - **Shared view never writes to storage**, so opening someone's link cannot overwrite your sheet.
 - **Share is blocked only for a completely empty sheet**; partial sheets are still useful to send.
 - **Print uses its own table layout** instead of restyling the cards, so it fits one A4 page for a normal day.
