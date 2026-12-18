@@ -46,7 +46,7 @@ Stack: Vite, React, TypeScript, Tailwind CSS 3, lz-string, Vitest. Decisions are
 
 ## AI usage
 - **Claude Code (Claude Sonnet 5.5)** wrote the code, tests, README and notes from my written brief, and ran a headless-browser walkthrough with screenshots to check the UI.
-- _Add here what you reviewed, changed or decided yourself, and any other tools you used._
+- I directed the design and layout through repeated feedback, and handled the GitHub push and Vercel deployment.
 - The app itself calls no AI service.
 
 ## What I cut
