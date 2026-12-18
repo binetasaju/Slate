@@ -16,7 +16,7 @@
 ## UI
 - **Shoot day autosaves as you type** and flags missing required fields. Scenes and cast save on submit, after validation.
 - **24h times** everywhere on screen. Native date and time inputs follow the device's own format.
-- **Dark text on orange** (active pill, primary buttons): white on #FF4500 is only about 3.4:1.
+- **Dark text on amber** (active pill, primary buttons, shoot day card): white on it would be unreadable.
 - **Several shoot days per browser** (added on request). Share and print act on the day on screen. "Edit a copy" adds a day, never overwrites. The old single sheet is migrated.
 - **Shared view never writes to storage**, so opening someone's link cannot overwrite your sheet.
 - **Share is blocked only for a completely empty sheet**; partial sheets are still useful to send.
@@ -33,3 +33,4 @@
 - **Renamed to Slate** (titles, logo, tab, print). Taps count as well as keys, since phones have no keys.
 - **Replaced "Load sample" with a "How to create" tutorial**: the sample was saved as the user's own data, which was unwanted.
 - **Edit mode is two columns** on wide screens (live preview left, form right) with Print below; phones stack them, form first.
+- **Accent changed from orange to amber yellow** (requested). Colours are theme tokens, so it was a change in `tailwind.config.ts` and the favicon.

@@ -9,12 +9,12 @@ export default {
         canvas: '#1A1A1A',
         card: '#111111',
         pill: '#1E1E1E',
-        accent: '#FF4500',
-        chip: { bg: '#3A1A0F', text: '#FF6A2B' },
+        accent: '#FFB000',
+        chip: { bg: '#332305', text: '#FFC233' },
         ink: '#FFFFFF',
         // Slightly lighter than the reference #777 so 11px text passes AA contrast.
         muted: '#8C8C8C',
-        peach: '#FFD98A',
+        peach: '#FFE6A8',
       },
       fontFamily: {
         sans: ['"Inter Tight"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
@@ -43,7 +43,7 @@ export default {
         'fade-in': 'fade-in 0.4s ease-out',
       },
       backgroundImage: {
-        ember: 'linear-gradient(to bottom, #0A0A0A 0%, #0A0A0A 8%, #FF4500 68%, #FFD98A 100%)',
+        ember: 'linear-gradient(to bottom, #0A0A0A 0%, #0A0A0A 8%, #FFB000 68%, #FFE6A8 100%)',
       },
     },
   },
