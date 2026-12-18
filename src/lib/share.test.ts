@@ -40,4 +40,14 @@ describe('share links', () => {
     expect(sheet.scenes[0].intExt).toBe('');
     expect(sheet.cast).toEqual([]);
   });
+
+  it('still opens links made before the shorter format', () => {
+    const old = sampleSheet();
+    const encoded = LZString.compressToBase64(JSON.stringify(old))
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    expect(strip(decodeSheet(encoded)!)).toEqual(strip(old));
+    expect(encodeSheet(old).length).toBeLessThan(encoded.length * 0.75);
+  });
 });
