@@ -36,7 +36,7 @@ export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onAdd }
           </li>
         ))}
       </ul>
-      <button type="button" className={`${buttons.dark} flex-1 sm:flex-none`} onClick={onToggleEdit}>{editing ? 'Done' : 'Edit'}</button>
+      <button type="button" className={`${buttons.dark} hidden sm:inline-flex`} onClick={onToggleEdit}>{editing ? 'Done' : 'Edit'}</button>
       {!editing && (
         <button type="button" className={`${buttons.dark} flex-1 sm:flex-none`} onClick={onAdd}>New shoot day</button>
       )}

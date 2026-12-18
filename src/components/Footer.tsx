@@ -6,9 +6,11 @@ interface Props {
   onShare: () => void;
   onPrint: () => void;
   onDeleteDay?: () => void;
+  /** Shown on phones only; wider screens have Edit beside the shoot days. */
+  onEdit?: () => void;
 }
 
-export function Footer({ title, onShare, onPrint, onDeleteDay }: Props) {
+export function Footer({ title, onShare, onPrint, onDeleteDay, onEdit }: Props) {
   const wordmark = title.trim() || 'Slate';
   // Phones stack one word per line so the letters stay giant; desktop uses one line.
   const longestWord = Math.max(...wordmark.split(/\s+/).map((w) => w.length));
@@ -18,6 +20,9 @@ export function Footer({ title, onShare, onPrint, onDeleteDay }: Props) {
   return (
     <footer id="share" className="overflow-hidden bg-ember">
       <div className="mx-auto grid max-w-sm grid-cols-2 gap-2 px-4 pt-6 sm:flex sm:max-w-none sm:justify-center sm:gap-3">
+        {onEdit && (
+          <button type="button" className={`${buttons.primary} sm:hidden`} onClick={onEdit}>Edit</button>
+        )}
         <button type="button" className={buttons.dark} onClick={onShare}>Copy share link</button>
         <button type="button" className={buttons.dark} onClick={onPrint}>Print</button>
         {onDeleteDay && (

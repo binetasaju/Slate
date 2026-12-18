@@ -198,6 +198,16 @@ export default function App() {
                     </section>
                   </div>
                   <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
+                    <button
+                      type="button"
+                      className={`${buttons.primary} sm:hidden`}
+                      onClick={() => {
+                        setEditing(false);
+                        window.scrollTo(0, 0);
+                      }}
+                    >
+                      Done
+                    </button>
                     <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
                     <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
                       <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
@@ -216,7 +226,11 @@ export default function App() {
               title={current.day.title}
               onShare={share}
               onPrint={print}
-              onDeleteDay={shared ? undefined : deleteDay}
+              onEdit={shared ? undefined : () => {
+            setEditing(true);
+            window.scrollTo(0, 0);
+          }}
+          onDeleteDay={shared ? undefined : deleteDay}
             />
     
           </>
