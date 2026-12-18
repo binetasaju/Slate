@@ -219,7 +219,7 @@ export default function App() {
             </>
           )}
         </main>
-        {(shared || (!isEditing && hasContent)) && (
+        {(shared || (!isEditing && !isEmptySheet(sheet))) && (
           <>
             <Divider />
             <Footer
