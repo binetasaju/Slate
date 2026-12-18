@@ -13,7 +13,7 @@ export function Field({ label, error, className = '', ...props }: FieldProps) {
       <label htmlFor={id} className={labelClass}>{label}</label>
       <input
         id={id}
-        className={control}
+        className={`${control} block min-w-0 appearance-none text-left`}
         maxLength={300}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}

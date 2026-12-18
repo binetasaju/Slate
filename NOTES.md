@@ -49,3 +49,4 @@
 - **"New shoot day" is hidden while editing** (requested); it returns after pressing Done.
 - **"How to create" is on the start card** (requested), so the guide can be reopened from an empty sheet.
 - **Nothing pops in while typing**: the edit page shows its day bar, preview card and buttons from the start, and fades in.
+- **Phone alignment**: the day bar buttons share a full-width row, and date/time inputs are reset so iOS does not size them differently.
