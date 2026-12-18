@@ -1,34 +1,166 @@
 import { useEffect, useState } from 'react';
 import { Editor } from './components/Editor';
+import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { Navbar } from './components/Navbar';
+import { PrintSheet } from './components/PrintSheet';
 import { Timeline } from './components/Timeline';
-import { buttons } from './components/ui';
+import { buttons, Divider, EmptyState } from './components/ui';
 import { sampleSheet } from './lib/sample';
+import { shareUrl } from './lib/share';
 import { isEmptySheet } from './lib/sheet';
 import { loadSheet, saveSheet } from './lib/storage';
+import { useSharedSheet } from './lib/useSharedSheet';
+
+type Notice = { message: string; link?: string } | null;
+
+const scrollTo = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 export default function App() {
   const [sheet, setSheet] = useState(loadSheet);
   const [editing, setEditing] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [notice, setNotice] = useState<Notice>(null);
+  const [shared, leaveShared] = useSharedSheet();
+
+  const current = shared?.sheet ?? sheet;
+  const isEditing = editing && !shared;
 
   useEffect(() => {
     setSaveFailed(!saveSheet(sheet));
   }, [sheet]);
 
+  useEffect(() => setNotice(null), [shared]);
+
+  // Confirmation toasts clear themselves; ones holding a link stay until dismissed.
+  useEffect(() => {
+    if (!notice || notice.link) return;
+    const timer = setTimeout(() => setNotice(null), 4000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  const mayReplace = () =>
+    isEmptySheet(sheet) || window.confirm('This replaces the sheet saved in this browser. Continue?');
+
+  const loadSample = () => {
+    if (mayReplace()) setSheet(sampleSheet());
+  };
+
+  const copyToMine = () => {
+    if (!shared?.sheet || !mayReplace()) return;
+    setSheet(shared.sheet);
+    leaveShared();
+    setEditing(true);
+  };
+
+  const share = async () => {
+    if (isEmptySheet(current)) {
+      setNotice({ message: 'Add some details before sharing.' });
+      return;
+    }
+    const link = shareUrl(current, window.location.origin + window.location.pathname);
+    try {
+      await navigator.clipboard.writeText(link);
+      setNotice({ message: 'Share link copied.' });
+    } catch {
+      setNotice({ message: 'Copy this link:', link });
+    }
+  };
+
+  const print = () => window.print();
+
+  const primary = shared?.sheet
+    ? { label: 'Edit a copy', onClick: copyToMine }
+    : shared
+      ? { label: 'My sheet', onClick: leaveShared }
+      : { label: editing ? 'Done' : 'Edit', onClick: () => setEditing(!editing) };
+
+  const links = [
+    { label: isEditing ? 'Shoot day' : 'Overview', onClick: scrollTo(isEditing ? 'shoot-day' : 'top') },
+    { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
+    { label: 'Share', onClick: share },
+    { label: 'Print', onClick: print },
+  ];
+
   return (
-    <main>
-      <Hero day={sheet.day} />
-      {saveFailed && <p role="alert" className="px-4 pb-4 text-center text-sm text-chip-text">This browser is not saving changes.</p>}
-      <div className="flex justify-center gap-2 pb-6">
-        <button type="button" className={buttons.dark} onClick={() => setEditing(!editing)}>
-          {editing ? 'Done' : 'Edit'}
-        </button>
-        {isEmptySheet(sheet) && (
-          <button type="button" className={buttons.primary} onClick={() => setSheet(sampleSheet())}>Load sample</button>
-        )}
+    <>
+      <div className="print:hidden">
+        <Navbar links={links} primary={primary} />
+        <main>
+          {shared && !shared.sheet ? (
+            <div className="mx-auto max-w-xl px-4 py-24">
+              <EmptyState title="This share link is broken">
+                <p>It may have been cut off when it was copied. Ask the sender for a new one.</p>
+                <button type="button" className={`${buttons.primary} mt-4`} onClick={leaveShared}>Go to my sheet</button>
+              </EmptyState>
+            </div>
+          ) : (
+            <>
+              <Hero day={current.day} />
+
+              {shared && (
+                <div className="mx-auto mb-8 flex max-w-xl flex-col items-center gap-3 px-4 text-center">
+                  <p className="text-sm text-muted">You are viewing a shared, read-only call sheet.</p>
+                  <button type="button" className={buttons.primary} onClick={copyToMine}>Copy to my sheets / Edit a copy</button>
+                  <button type="button" className={buttons.ghost} onClick={leaveShared}>Back to my sheet</button>
+                </div>
+              )}
+
+              {saveFailed && (
+                <p role="alert" className="px-4 pb-4 text-center text-sm text-chip-text">
+                  This browser is not saving changes. Copy a share link to keep your work.
+                </p>
+              )}
+
+              {!shared && !isEditing && isEmptySheet(sheet) && (
+                <div className="mx-auto mb-8 max-w-xl px-4">
+                  <EmptyState title="Start your call sheet">
+                    <p>Add your shoot day, scenes and cast, or try an example.</p>
+                    <div className="mt-4 flex justify-center gap-2">
+                      <button type="button" className={buttons.primary} onClick={() => setEditing(true)}>Start editing</button>
+                      <button type="button" className={buttons.dark} onClick={loadSample}>Load sample</button>
+                    </div>
+                  </EmptyState>
+                </div>
+              )}
+
+              {isEditing ? (
+                <Editor sheet={sheet} onChange={setSheet} />
+              ) : (
+                (shared || !isEmptySheet(sheet)) && <Timeline sheet={current} />
+              )}
+            </>
+          )}
+        </main>
+        <Divider />
+        <Footer
+          title={current.day.title}
+          onShare={share}
+          onPrint={print}
+          onLoadSample={shared ? undefined : loadSample}
+        />
+
+        <div aria-live="polite" className="fixed inset-x-0 bottom-4 z-20 flex justify-center px-4">
+          {notice && (
+            <div className="w-full max-w-md rounded-card bg-pill p-3 shadow-2xl ring-1 ring-white/10">
+              <div className="flex items-center justify-between gap-3">
+                <p className="pl-1 text-sm font-semibold">{notice.message}</p>
+                <button type="button" className={buttons.ghost} onClick={() => setNotice(null)}>Close</button>
+              </div>
+              {notice.link && (
+                <input
+                  readOnly
+                  aria-label="Share link"
+                  value={notice.link}
+                  onFocus={(e) => e.target.select()}
+                  className="mt-2 w-full rounded-field bg-canvas px-3 py-2 text-base"
+                />
+              )}
+            </div>
+          )}
+        </div>
       </div>
-      {editing ? <Editor sheet={sheet} onChange={setSheet} /> : <Timeline sheet={sheet} />}
-    </main>
+      <PrintSheet sheet={current} />
+    </>
   );
 }
