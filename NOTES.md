@@ -35,3 +35,4 @@
 - **Edit mode is two columns** on wide screens (live preview left, form right) with Print below; phones stack them, form first.
 - **Accent changed from orange to amber yellow** (requested). Colours are theme tokens, so it was a change in `tailwind.config.ts` and the favicon.
 - **Timeline cards match the shoot day card** (requested): solid amber, dark text, replacing the dark cards with tag chips.
+- **Calmer layout**: all-amber cards competed with each other, so amber is now the shoot day card plus accents, and the timeline is one column of rows at the same width as that card.

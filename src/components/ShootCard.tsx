@@ -10,9 +10,9 @@ export function ShootCard({ day, compact }: { day: ShootDay; compact?: boolean }
   ];
 
   return (
-    <header className={compact ? 'pb-4' : 'mx-auto max-w-5xl px-4 pb-8 pt-4'}>
-      <div className={`rounded-card bg-accent px-5 text-center text-bg ${compact ? 'py-8' : 'py-10 sm:py-16'}`}>
-        <h1 className={`break-words text-4xl font-semibold tracking-tight ${compact ? '' : 'sm:text-6xl'}`}>
+    <header className={compact ? 'pb-4' : 'mx-auto max-w-3xl px-4 pb-8 pt-2'}>
+      <div className={`rounded-card bg-accent px-5 text-center text-bg ${compact ? 'py-8' : 'py-10 sm:py-12'}`}>
+        <h1 className={`break-words text-4xl font-semibold tracking-tight ${compact ? '' : 'sm:text-5xl'}`}>
           {day.title || 'Untitled production'}
         </h1>
         <dl className={`mt-8 flex flex-col gap-4 border-t border-bg/25 pt-6 ${compact ? '' : 'sm:flex-row sm:justify-center sm:gap-12'}`}>

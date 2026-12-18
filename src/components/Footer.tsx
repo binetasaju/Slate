@@ -18,7 +18,7 @@ export function Footer({ title, onShare, onPrint, onHelp, onNewDay }: Props) {
 
   return (
     <footer id="share" className="overflow-hidden bg-ember">
-      <div className="flex flex-wrap justify-center gap-3 px-4 pt-6">
+      <div className="mx-auto grid max-w-sm grid-cols-2 gap-2 px-4 pt-6 sm:flex sm:max-w-none sm:justify-center sm:gap-3">
         <button type="button" className={buttons.dark} onClick={onShare}>Copy share link</button>
         <button type="button" className={buttons.dark} onClick={onPrint}>Print</button>
         {onNewDay && (

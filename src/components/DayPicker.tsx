@@ -11,7 +11,7 @@ interface Props {
 
 export function DayPicker({ book, onSelect, onAdd, onDelete }: Props) {
   return (
-    <section aria-label="Shoot days" className="mx-auto max-w-5xl px-4 pt-4">
+    <section aria-label="Shoot days" className="mx-auto max-w-3xl px-4 pt-4">
       <ul className="flex gap-2 overflow-x-auto p-1">
         {book.days.map(({ id, sheet }, i) => (
           <li key={id} className="shrink-0">
@@ -29,7 +29,7 @@ export function DayPicker({ book, onSelect, onAdd, onDelete }: Props) {
           </li>
         ))}
       </ul>
-      <div className="mt-1 flex justify-between gap-2">
+      <div className="flex justify-between gap-2">
         <button type="button" className={buttons.ghost} onClick={onAdd}>+ New shoot day</button>
         <button type="button" className={buttons.ghost} onClick={onDelete}>Delete this day</button>
       </div>
