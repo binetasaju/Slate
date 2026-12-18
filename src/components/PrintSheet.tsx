@@ -10,7 +10,7 @@ export function PrintSheet({ sheet }: { sheet: Sheet }) {
   return (
     <div className="hidden text-[11pt] leading-snug text-black print:block">
       <h1 className="break-words text-2xl font-bold">{day.title || 'Untitled production'}</h1>
-      <p className="mt-1">Call sheet · {day.date ? formatDate(day.date) : 'Date not set'}</p>
+      <p className="mt-1">Slate · {day.date ? formatDate(day.date) : 'Date not set'}</p>
       <p>Location: {day.location || 'Not set'}</p>
       <p className="font-bold">General call: {day.callTime || 'Not set'}</p>
       <table className="mt-4 w-full border-collapse text-left">

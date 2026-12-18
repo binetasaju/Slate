@@ -96,7 +96,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              <Hero day={current.day} intro={!isEditing && !isEmptySheet(current)} />
+              <Hero day={current.day} intro={!isEditing} showCard={isEditing || !isEmptySheet(current)} />
 
               {shared && (
                 <div className="mx-auto mb-8 flex max-w-xl flex-col items-center gap-3 px-4 text-center">
@@ -114,7 +114,7 @@ export default function App() {
 
               {!shared && !isEditing && isEmptySheet(sheet) && (
                 <div className="mx-auto mb-8 max-w-xl px-4">
-                  <EmptyState title="Start your call sheet">
+                  <EmptyState title="Start your slate">
                     <p>Add your shoot day, scenes and cast, or try an example.</p>
                     <div className="mt-4 flex justify-center gap-2">
                       <button type="button" className={buttons.primary} onClick={() => setEditing(true)}>Start editing</button>

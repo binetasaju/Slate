@@ -30,3 +30,4 @@
 - A bare "9" or "0930" is not treated as a time.
 - DAY/NIGHT is a tag only when it stands as its own segment ("Night shift" stays in the description).
 - **The app name gets the whole first screen** in view mode, then an orange shoot day card. Scroll or tap the arrow to reach it. Edit mode and an empty sheet skip the full screen.
+- **Renamed to Slate** (titles, logo, tab, print). The opening screen adds a one-line description; any key or a tap moves on, since phones have no keys.

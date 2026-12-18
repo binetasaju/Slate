@@ -26,7 +26,7 @@ export function Navbar({ links, primary }: { links: NavAction[]; primary: NavAct
     <nav aria-label="Main" className="sticky top-0 z-10 border-b border-white/5 bg-bg/90 backdrop-blur">
       <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-2 px-4 py-2 md:grid-cols-[1fr_auto_1fr]">
         <p className="text-lg font-semibold tracking-tight">
-          <span aria-hidden className="text-accent">✳ </span>callsheet
+          <span aria-hidden className="text-accent">✳ </span>slate
         </p>
         <div className="hidden gap-1 md:flex">{links.map(item)}</div>
         <div className="flex justify-end gap-2">

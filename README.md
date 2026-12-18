@@ -1,4 +1,4 @@
-# Call Sheet
+# Slate
 
 A tiny call sheet web app for a shoot day. No backend and no sign-in.
 
