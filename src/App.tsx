@@ -3,7 +3,6 @@ import { DayPicker } from './components/DayPicker';
 import { Editor } from './components/Editor';
 import { Footer } from './components/Footer';
 import { Intro } from './components/Intro';
-import { Navbar } from './components/Navbar';
 import { PrintSheet } from './components/PrintSheet';
 import { ShootCard } from './components/ShootCard';
 import { Timeline, type RowActions } from './components/Timeline';
@@ -16,8 +15,6 @@ import { loadBook, saveBook } from './lib/storage';
 import { useSharedSheet } from './lib/useSharedSheet';
 
 type Notice = { message: string; link?: string } | null;
-
-const scrollTo = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 export default function App() {
   const [started, setStarted] = useState(false);
@@ -108,19 +105,6 @@ export default function App() {
 
   const print = () => window.print();
 
-  const primary = shared?.sheet
-    ? { label: 'Edit a copy', onClick: copyToMine }
-    : shared
-      ? { label: 'My sheet', onClick: leaveShared }
-      : undefined;
-
-  const links = [
-    { label: isEditing ? 'Shoot day' : 'Overview', onClick: isEditing ? scrollTo('shoot-day') : () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
-    { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
-    { label: 'Share', onClick: share },
-    { label: 'Print', onClick: print },
-  ];
-
   if (!started) {
     return (
       <>
@@ -134,10 +118,6 @@ export default function App() {
     <>
       <div className="overflow-x-clip print:hidden">
         <div className="motion-safe:animate-page-in">
-        <Navbar links={links} primary={primary} onHome={() => {
-          setTutorial(false);
-          setStarted(false);
-        }} />
         <main>
           {shared && !shared.sheet ? (
             <div className="mx-auto max-w-xl px-4 py-24">
@@ -194,7 +174,7 @@ export default function App() {
                     {/* After the form in the page, so phones show the form first. */}
                     <section
                       aria-label="Preview"
-                      className="min-w-0 lg:sticky lg:top-20 lg:order-first lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
+                      className="min-w-0 lg:sticky lg:top-4 lg:order-first lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto"
                     >
                       {isEmptySheet(sheet) ? (
                         <EmptyState title="Your call sheet will appear here">Start typing to see it.</EmptyState>

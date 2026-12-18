@@ -40,3 +40,4 @@
 - **Decluttered edit page** (requested): errors appear after a field is left, the paste box is collapsed, one action row replaces the footer, and an empty day shows one placeholder.
 - **Shorter share links**: values are packed as lists, without field names. Older links still open. Getting much shorter would need a server to store sheets.
 - **Button places swapped** (requested): "Delete this day" and "Edit"/"Done" are in the day bar, and "New shoot day" is in the footer (not the top bar).
+- **Top navigation bar removed** (requested). Share, Print and New shoot day are reached from the buttons at the bottom of the page.
