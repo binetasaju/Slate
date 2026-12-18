@@ -2,6 +2,7 @@ import { validateCast, validateScene } from '../lib/validation';
 import type { CastInput, DayNight, IntExt, SceneInput, Sheet } from '../types';
 import { Field, Select } from './fields';
 import { ItemEditor } from './ItemEditor';
+import { PasteBox } from './PasteBox';
 import { ShootDayForm } from './ShootDayForm';
 
 const blankScene: SceneInput = { number: '', description: '', time: '', intExt: '', dayNight: '' };
@@ -35,6 +36,11 @@ export function Editor({ sheet, onChange }: { sheet: Sheet; onChange: (sheet: Sh
             <Select label="Day / Night" options={['DAY', 'NIGHT']} {...bind('dayNight')} />
           </>
         )}
+      />
+
+      <PasteBox
+        count={sheet.scenes.length}
+        onAdd={(added) => onChange({ ...sheet, scenes: [...sheet.scenes, ...added] })}
       />
 
       <ItemEditor<CastInput>
