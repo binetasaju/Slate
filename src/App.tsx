@@ -76,7 +76,7 @@ export default function App() {
       : { label: editing ? 'Done' : 'Edit', onClick: () => setEditing(!editing) };
 
   const links = [
-    { label: isEditing ? 'Shoot day' : 'Overview', onClick: scrollTo(isEditing ? 'shoot-day' : 'top') },
+    { label: isEditing ? 'Shoot day' : 'Overview', onClick: scrollTo(isEditing ? 'shoot-day' : 'shoot-details') },
     { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
     { label: 'Share', onClick: share },
     { label: 'Print', onClick: print },
@@ -96,7 +96,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              <Hero day={current.day} />
+              <Hero day={current.day} intro={!isEditing && !isEmptySheet(current)} />
 
               {shared && (
                 <div className="mx-auto mb-8 flex max-w-xl flex-col items-center gap-3 px-4 text-center">
