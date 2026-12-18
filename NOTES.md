@@ -47,3 +47,4 @@
 - **A blank first visit shows no day bar or bottom buttons** (requested): they appear once something has been entered.
 - **Scene description is optional** (requested). Only the number is required; an undescribed scene is titled "Scene 12".
 - **"New shoot day" is hidden while editing** (requested); it returns after pressing Done.
+- **"How to create" is on the start card** (requested), so the guide can be reopened from an empty sheet.

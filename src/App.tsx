@@ -169,6 +169,16 @@ export default function App() {
                     <p>Add your shoot day, scenes and cast.</p>
                     <div className="mt-4 flex justify-center gap-2">
                       <button type="button" className={buttons.primary} onClick={() => setEditing(true)}>Start editing</button>
+                      <button
+                        type="button"
+                        className={buttons.dark}
+                        onClick={() => {
+                          setEditing(true);
+                          setTutorial(true);
+                        }}
+                      >
+                        How to create
+                      </button>
                     </div>
                   </EmptyState>
                 </div>
