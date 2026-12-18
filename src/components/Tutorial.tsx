@@ -20,7 +20,7 @@ const STEPS = [
   {
     target: 'share',
     title: 'Send it out',
-    text: 'Press "Done" to see the timeline. Use "Copy share link" to send it to your crew, or "Print" for paper.',
+    text: 'Edit or delete anything from the preview. Press "Done" to see the timeline. Use "Copy share link" to send it to your crew, or "Print" for paper.',
   },
 ];
 

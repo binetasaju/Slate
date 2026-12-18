@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { buildTimeline, type Filter, type TimelineItem } from '../lib/timeline';
 import type { Sheet } from '../types';
-import { EmptyState } from './ui';
+import { buttons, EmptyState } from './ui';
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -10,7 +10,12 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 // One quiet row per item: the time in amber on the left, everything else beside it.
-function Row({ item }: { item: TimelineItem }) {
+export interface RowActions {
+  onEdit: (id: string) => void;
+  onDelete: (item: TimelineItem, title: string) => void;
+}
+
+function Row({ item, actions }: { item: TimelineItem; actions?: RowActions }) {
   const scene = item.kind === 'scene' ? item.scene : null;
   const title = item.kind === 'scene' ? item.scene.description : item.member.name;
   const meta =
@@ -27,11 +32,28 @@ function Row({ item }: { item: TimelineItem }) {
         <h3 className="break-words text-title font-semibold">{title}</h3>
         <p className="mt-1 break-words text-xs text-muted">{meta}</p>
       </div>
+      {actions && (
+        <div className="flex shrink-0 flex-col">
+          <button type="button" className={buttons.ghost} aria-label={`Edit ${title}`} onClick={() => actions.onEdit(item.id)}>
+            Edit
+          </button>
+          <button type="button" className={buttons.ghost} aria-label={`Delete ${title}`} onClick={() => actions.onDelete(item, title)}>
+            Delete
+          </button>
+        </div>
+      )}
     </li>
   );
 }
 
-export function Timeline({ sheet, compact }: { sheet: Sheet; compact?: boolean }) {
+interface Props {
+  sheet: Sheet;
+  compact?: boolean;
+  /** Adds Edit and Delete to each row. */
+  actions?: RowActions;
+}
+
+export function Timeline({ sheet, compact, actions }: Props) {
   const [filter, setFilter] = useState<Filter>('all');
   const items = buildTimeline(sheet, filter);
   const { callTime } = sheet.day;
@@ -65,7 +87,7 @@ export function Timeline({ sheet, compact }: { sheet: Sheet; compact?: boolean }
       {items.length ? (
         <ol className="mt-2 space-y-2">
           {items.map((item) => (
-            <Row key={`${item.kind}-${item.id}`} item={item} />
+            <Row key={`${item.kind}-${item.id}`} item={item} actions={actions} />
           ))}
         </ol>
       ) : (

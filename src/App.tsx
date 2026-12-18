@@ -6,7 +6,7 @@ import { Intro } from './components/Intro';
 import { Navbar } from './components/Navbar';
 import { PrintSheet } from './components/PrintSheet';
 import { ShootCard } from './components/ShootCard';
-import { Timeline } from './components/Timeline';
+import { Timeline, type RowActions } from './components/Timeline';
 import { Tutorial } from './components/Tutorial';
 import { buttons, Divider, EmptyState } from './components/ui';
 import { activeSheet, addDay, removeActive, updateActive } from './lib/book';
@@ -32,6 +32,8 @@ export default function App() {
   const [notice, setNotice] = useState<Notice>(null);
   const [shared, leaveShared] = useSharedSheet();
   const [tutorial, setTutorial] = useState(false);
+  const [editRequest, setEditRequest] = useState<string | null>(null);
+  const clearEditRequest = useCallback(() => setEditRequest(null), []);
   const closeTutorial = useCallback(() => setTutorial(false), []);
 
   const current = shared?.sheet ?? sheet;
@@ -66,6 +68,20 @@ export default function App() {
     if (window.confirm(`Delete "${name}" with its scenes and cast? This cannot be undone.`)) {
       setBook(removeActive(book));
     }
+  };
+
+  const rowActions: RowActions = {
+    onEdit: setEditRequest,
+    onDelete: (item, title) => {
+      if (!window.confirm(`Delete ${item.kind === 'scene' ? 'scene' : 'cast member'} "${title}"?`)) return;
+      setBook(
+        updateActive(book, {
+          ...sheet,
+          scenes: sheet.scenes.filter((s) => s.id !== item.id),
+          cast: sheet.cast.filter((c) => c.id !== item.id),
+        }),
+      );
+    },
   };
 
   // A shared sheet is added alongside your own days, never over them.
@@ -173,14 +189,14 @@ export default function App() {
               {isEditing ? (
                 <div className="mx-auto max-w-6xl px-4 pt-3">
                   <div className="grid items-start gap-4 lg:grid-cols-2">
-                    <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} />
+                    <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} editRequest={editRequest} onEditStarted={clearEditRequest} />
                     {/* After the form in the page, so phones show the form first. */}
                     <section
                       aria-label="Preview"
                       className="min-w-0 lg:sticky lg:top-20 lg:order-first lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"
                     >
                       <ShootCard day={sheet.day} compact />
-                      <Timeline sheet={sheet} compact />
+                      <Timeline sheet={sheet} compact actions={rowActions} />
                     </section>
                   </div>
                   <div className="mt-6 flex justify-center">

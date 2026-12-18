@@ -8,14 +8,22 @@ import { ShootDayForm } from './ShootDayForm';
 const blankScene: SceneInput = { number: '', description: '', time: '', intExt: '', dayNight: '' };
 const blankCast: CastInput = { name: '', character: '', callTime: '' };
 
-export function Editor({ sheet, onChange }: { sheet: Sheet; onChange: (sheet: Sheet) => void }) {
+interface Props {
+  sheet: Sheet;
+  onChange: (sheet: Sheet) => void;
+  editRequest: string | null;
+  onEditStarted: () => void;
+}
+
+export function Editor({ sheet, onChange, editRequest, onEditStarted }: Props) {
   return (
     <div className="min-w-0 space-y-4">
       <ShootDayForm day={sheet.day} onChange={(day) => onChange({ ...sheet, day })} />
 
       <ItemEditor<SceneInput>
         id="scenes"
-        heading="Scenes"
+        editRequest={editRequest}
+        onEditStarted={onEditStarted}
         noun="scene"
         items={sheet.scenes}
         blank={blankScene}
@@ -23,10 +31,6 @@ export function Editor({ sheet, onChange }: { sheet: Sheet; onChange: (sheet: Sh
         onChange={(scenes) =>
           onChange({ ...sheet, scenes: scenes.map((s) => ({ ...s, intExt: s.intExt as IntExt, dayNight: s.dayNight as DayNight })) })
         }
-        describe={(s) => ({
-          title: s.description,
-          meta: [`Scene ${s.number}`, s.time || 'TBC', s.intExt, s.dayNight].filter(Boolean).join(' · '),
-        })}
         fields={(bind) => (
           <>
             <Field label="Scene number" {...bind('number')} />
@@ -45,13 +49,13 @@ export function Editor({ sheet, onChange }: { sheet: Sheet; onChange: (sheet: Sh
 
       <ItemEditor<CastInput>
         id="cast"
-        heading="Cast"
+        editRequest={editRequest}
+        onEditStarted={onEditStarted}
         noun="cast member"
         items={sheet.cast}
         blank={blankCast}
         validate={validateCast}
         onChange={(cast) => onChange({ ...sheet, cast })}
-        describe={(c) => ({ title: c.name, meta: `as ${c.character} · call ${c.callTime}` })}
         fields={(bind) => (
           <>
             <Field label="Name" {...bind('name')} />
