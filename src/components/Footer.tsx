@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { buttons } from './ui';
 
 interface Props {
@@ -9,8 +10,10 @@ interface Props {
 
 export function Footer({ title, onShare, onPrint, onLoadSample }: Props) {
   const wordmark = title.trim() || 'Call Sheet';
-  // Scale with length so short titles are giant and long ones still mostly fit.
-  const size = Math.min(34, Math.max(9, 170 / wordmark.length));
+  // Phones stack one word per line so the letters stay giant; desktop uses one line.
+  const longestWord = Math.max(...wordmark.split(/\s+/).map((w) => w.length));
+  const fit = (chars: number, max: number) => `${Math.min(max, Math.max(9, 170 / chars))}vw`;
+  const size = { '--stacked': fit(longestWord, 34), '--inline': fit(wordmark.length, 34) } as CSSProperties;
 
   return (
     <footer id="share" className="overflow-hidden bg-ember">
@@ -23,8 +26,8 @@ export function Footer({ title, onShare, onPrint, onLoadSample }: Props) {
       </div>
       <p
         aria-hidden
-        className="mt-32 -mb-[0.22em] select-none whitespace-nowrap text-center font-bold leading-none tracking-tighter text-peach/60"
-        style={{ fontSize: `${size}vw` }}
+        className="mt-24 -mb-[0.22em] select-none break-words px-2 text-center text-[length:var(--stacked)] font-bold leading-[0.85] tracking-tighter text-peach/60 md:whitespace-nowrap md:text-[length:var(--inline)]"
+        style={size}
       >
         {wordmark}
       </p>
