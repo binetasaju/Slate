@@ -15,9 +15,10 @@ export function DayPicker({ book, wide, onSelect, onAdd, onDelete }: Props) {
   return (
     <section
       aria-label="Shoot days"
-      className={`mx-auto flex items-center gap-2 px-4 pt-4 ${wide ? 'max-w-5xl' : 'max-w-3xl'}`}
+      // Same width and padding as what sits below, so the edges line up.
+      className={`mx-auto flex items-center gap-2 pt-4 ${wide ? 'max-w-5xl px-5' : 'max-w-3xl px-4'}`}
     >
-      <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
+      <ul className="-mx-1 flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
         {book.days.map(({ id, sheet }, i) => (
           <li key={id} className="shrink-0">
             <button
@@ -39,7 +40,7 @@ export function DayPicker({ book, wide, onSelect, onAdd, onDelete }: Props) {
           </button>
         </li>
       </ul>
-      <button type="button" className={`${buttons.ghost} shrink-0`} onClick={onDelete}>Delete day</button>
+      <button type="button" className={`${buttons.ghost} -mr-4 shrink-0`} onClick={onDelete}>Delete day</button>
     </section>
   );
 }
