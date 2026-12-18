@@ -112,14 +112,13 @@ export default function App() {
     ? { label: 'Edit a copy', onClick: copyToMine }
     : shared
       ? { label: 'My sheet', onClick: leaveShared }
-      : { label: editing ? 'Done' : 'Edit', onClick: () => setEditing(!editing) };
+      : { label: 'New day', onClick: newDay };
 
   const links = [
     { label: isEditing ? 'Shoot day' : 'Overview', onClick: isEditing ? scrollTo('shoot-day') : () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
     { label: isEditing ? 'Cast' : 'Timeline', onClick: scrollTo(isEditing ? 'cast' : 'timeline') },
     { label: 'Share', onClick: share },
     { label: 'Print', onClick: print },
-    ...(shared ? [] : [{ label: 'New day', onClick: newDay }]),
   ];
 
   if (!started) {
@@ -149,12 +148,13 @@ export default function App() {
             </div>
           ) : (
             <>
-              {!shared && (book.days.length > 1 || !isEmptySheet(sheet)) && (
+              {!shared && (
                 <DayPicker
                   book={book}
                   wide={isEditing}
                   onSelect={(activeId) => setBook({ ...book, activeId })}
-                  onAdd={newDay}
+                  editing={isEditing}
+                  onToggleEdit={() => setEditing(!editing)}
                   onDelete={deleteDay}
                 />
               )}

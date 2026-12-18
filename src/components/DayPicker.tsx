@@ -6,12 +6,13 @@ interface Props {
   book: Book;
   /** Matches the wider two-column editor. */
   wide?: boolean;
+  editing: boolean;
   onSelect: (id: string) => void;
-  onAdd: () => void;
+  onToggleEdit: () => void;
   onDelete: () => void;
 }
 
-export function DayPicker({ book, wide, onSelect, onAdd, onDelete }: Props) {
+export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onDelete }: Props) {
   return (
     <section
       aria-label="Shoot days"
@@ -35,12 +36,12 @@ export function DayPicker({ book, wide, onSelect, onAdd, onDelete }: Props) {
           </li>
         ))}
         <li className="shrink-0">
-          <button type="button" className={`${buttons.ghost} h-full min-h-12 border border-dashed border-white/15`} onClick={onAdd}>
-            + New day
+          <button type="button" className={`${buttons.ghost} h-full min-h-12 border border-dashed border-white/15`} onClick={onDelete}>
+            Delete this day
           </button>
         </li>
       </ul>
-      <button type="button" className={`${buttons.ghost} -mr-4 shrink-0`} onClick={onDelete}>Delete day</button>
+      <button type="button" className={`${buttons.dark} shrink-0`} onClick={onToggleEdit}>{editing ? 'Done' : 'Edit'}</button>
     </section>
   );
 }

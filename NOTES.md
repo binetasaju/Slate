@@ -39,3 +39,4 @@
 - **Edit and Delete live on the preview rows** (requested): the separate scene and cast lists repeated the preview.
 - **Decluttered edit page** (requested): errors appear after a field is left, the paste box is collapsed, one action row replaces the footer, and an empty day shows one placeholder.
 - **Shorter share links**: values are packed as lists, without field names. Older links still open. Getting much shorter would need a server to store sheets.
+- **Button places swapped** (requested): "New day" is top right; "Delete this day" and "Edit"/"Done" are in the day bar.
