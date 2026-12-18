@@ -9,14 +9,6 @@ export const buttons = {
   ghost: `${button} text-muted hover:bg-pill hover:text-ink`,
 };
 
-export function Chip({ children }: { children: ReactNode }) {
-  return (
-    <span className="rounded-full bg-chip-bg px-2.5 py-1.5 text-chip font-semibold uppercase tracking-wider text-chip-text">
-      {children}
-    </span>
-  );
-}
-
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="rounded-card border border-dashed border-white/15 px-6 py-10 text-center">

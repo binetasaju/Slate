@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { buildTimeline, type Filter, type TimelineItem } from '../lib/timeline';
 import type { Sheet } from '../types';
-import { Chip, EmptyState } from './ui';
+import { EmptyState } from './ui';
 
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'all', label: 'All' },
@@ -9,33 +9,20 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'cast', label: 'Cast' },
 ];
 
-function TimeBadge({ time }: { time: string }) {
-  return (
-    <p className="flex h-28 items-center justify-center rounded-field bg-canvas text-4xl font-medium tabular-nums tracking-tight transition-colors group-hover:text-accent sm:h-32 sm:text-5xl">
-      {time || <span className="text-muted">TBC</span>}
-    </p>
-  );
-}
-
+// Styled like the shoot day card, so the whole call sheet reads as one set.
 function Card({ item }: { item: TimelineItem }) {
   const scene = item.kind === 'scene' ? item.scene : null;
   const title = item.kind === 'scene' ? item.scene.description : item.member.name;
-  const meta =
-    item.kind === 'scene'
-      ? `Scene ${item.scene.number} · ${item.time || 'time to be confirmed'}`
-      : `as ${item.member.character} · call ${item.time}`;
+  const meta = item.kind === 'scene' ? `Scene ${item.scene.number}` : `as ${item.member.character}`;
+  const tags = [scene ? 'Scene' : 'Cast call', scene?.intExt, scene?.dayNight].filter(Boolean);
 
   return (
-    <li className="group rounded-card bg-card p-3 ring-1 ring-white/5 transition duration-200 hover:-translate-y-0.5 hover:ring-accent/40">
-      <TimeBadge time={item.time} />
-      <div className="px-1 pb-1 pt-3">
-        <div className="flex flex-wrap gap-1.5">
-          <Chip>{scene ? 'Scene' : 'Cast call'}</Chip>
-          {scene?.intExt && <Chip>{scene.intExt}</Chip>}
-          {scene?.dayNight && <Chip>{scene.dayNight}</Chip>}
-        </div>
-        <h3 className="mt-2.5 break-words text-title font-semibold">{title}</h3>
-        <p className="mt-1 break-words text-meta text-muted">{meta}</p>
+    <li className="rounded-card bg-accent px-5 py-6 text-center text-bg transition duration-200 hover:-translate-y-0.5 hover:brightness-110">
+      <p className="text-5xl font-semibold tabular-nums tracking-tight">{item.time || 'TBC'}</p>
+      <div className="mt-4 border-t border-bg/25 pt-4">
+        <p className="text-meta font-semibold uppercase tracking-widest">{tags.join(' · ')}</p>
+        <h3 className="mt-2 break-words text-lg font-semibold leading-snug">{title}</h3>
+        <p className="mt-1 break-words text-sm font-medium">{meta}</p>
       </div>
     </li>
   );
@@ -66,9 +53,9 @@ export function Timeline({ sheet, compact }: { sheet: Sheet; compact?: boolean }
       </div>
 
       {callTime && filter === 'all' && (
-        <div className="mt-6 flex items-center justify-between gap-4 rounded-card border border-accent/50 bg-chip-bg px-5 py-4">
-          <p className="text-title font-semibold">General call</p>
-          <p className="text-3xl font-medium tabular-nums text-chip-text">{callTime}</p>
+        <div className="mt-6 flex items-center justify-between gap-4 rounded-card bg-accent px-5 py-5 text-bg">
+          <p className="text-lg font-semibold">General call</p>
+          <p className="text-3xl font-semibold tabular-nums">{callTime}</p>
         </div>
       )}
 

@@ -34,3 +34,4 @@
 - **Replaced "Load sample" with a "How to create" tutorial**: the sample was saved as the user's own data, which was unwanted.
 - **Edit mode is two columns** on wide screens (live preview left, form right) with Print below; phones stack them, form first.
 - **Accent changed from orange to amber yellow** (requested). Colours are theme tokens, so it was a change in `tailwind.config.ts` and the favicon.
+- **Timeline cards match the shoot day card** (requested): solid amber, dark text, replacing the dark cards with tag chips.
