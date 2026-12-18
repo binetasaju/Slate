@@ -42,3 +42,5 @@
 - **Button places swapped** (requested): "Delete this day" and "Edit"/"Done" are in the day bar, and "New shoot day" is in the footer (not the top bar).
 - **Top navigation bar removed** (requested). Share, Print and New shoot day are reached from the buttons at the bottom of the page.
 - **"New shoot day" sits beside Edit; "Delete this day" is with the bottom buttons** (requested).
+- **The how-to guide shows itself once**, on a first visit with nothing saved, and has no button (requested). Share-link viewers never see it.
+- **No delete button on a lone blank day**: there is nothing to delete.

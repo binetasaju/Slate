@@ -5,11 +5,10 @@ interface Props {
   title: string;
   onShare: () => void;
   onPrint: () => void;
-  onHelp?: () => void;
   onDeleteDay?: () => void;
 }
 
-export function Footer({ title, onShare, onPrint, onHelp, onDeleteDay }: Props) {
+export function Footer({ title, onShare, onPrint, onDeleteDay }: Props) {
   const wordmark = title.trim() || 'Slate';
   // Phones stack one word per line so the letters stay giant; desktop uses one line.
   const longestWord = Math.max(...wordmark.split(/\s+/).map((w) => w.length));
@@ -23,9 +22,6 @@ export function Footer({ title, onShare, onPrint, onHelp, onDeleteDay }: Props) 
         <button type="button" className={buttons.dark} onClick={onPrint}>Print</button>
         {onDeleteDay && (
           <button type="button" className={buttons.dark} onClick={onDeleteDay}>Delete this day</button>
-        )}
-        {onHelp && (
-          <button type="button" className={buttons.dark} onClick={onHelp}>How to create</button>
         )}
       </div>
       <p

@@ -11,17 +11,12 @@ import { buttons, Divider, EmptyState } from './components/ui';
 import { activeSheet, addDay, removeActive, updateActive } from './lib/book';
 import { shareUrl } from './lib/share';
 import { isEmptySheet } from './lib/sheet';
-import { loadBook, saveBook } from './lib/storage';
+import { loadBook, markTutorialSeen, saveBook, tutorialSeen } from './lib/storage';
 import { useSharedSheet } from './lib/useSharedSheet';
 
 type Notice = { message: string; link?: string } | null;
 
 export default function App() {
-  const [started, setStarted] = useState(false);
-  const start = useCallback(() => {
-    window.scrollTo(0, 0);
-    setStarted(true);
-  }, []);
   const [book, setBook] = useState(loadBook);
   const sheet = activeSheet(book);
   const [editing, setEditing] = useState(false);
@@ -49,7 +44,13 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [notice]);
 
-  const showTutorial = () => {
+  const [started, setStarted] = useState(false);
+  // Leaving the opening page. A first-time visitor also gets the how-to guide, once.
+  const start = () => {
+    window.scrollTo(0, 0);
+    setStarted(true);
+    if (shared || tutorialSeen() || !book.days.every((d) => isEmptySheet(d.sheet))) return;
+    markTutorialSeen();
     setEditing(true);
     setTutorial(true);
   };
@@ -59,6 +60,8 @@ export default function App() {
     setEditing(true);
     window.scrollTo(0, 0);
   };
+
+  const canDelete = book.days.length > 1 || !isEmptySheet(sheet);
 
   const deleteDay = () => {
     const name = sheet.day.title || 'this shoot day';
@@ -161,7 +164,6 @@ export default function App() {
                     <p>Add your shoot day, scenes and cast.</p>
                     <div className="mt-4 flex justify-center gap-2">
                       <button type="button" className={buttons.primary} onClick={() => setEditing(true)}>Start editing</button>
-                      <button type="button" className={buttons.dark} onClick={showTutorial}>How to create</button>
                     </div>
                   </EmptyState>
                 </div>
@@ -189,8 +191,9 @@ export default function App() {
                   <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
                     <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
                     <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
-                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
-                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={showTutorial}>How to create</button>
+                    {canDelete && (
+                      <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
+                    )}
                   </div>
                 </div>
               ) : (
@@ -206,8 +209,7 @@ export default function App() {
               title={current.day.title}
               onShare={share}
               onPrint={print}
-              onHelp={shared ? undefined : showTutorial}
-              onDeleteDay={shared ? undefined : deleteDay}
+              onDeleteDay={shared || !canDelete ? undefined : deleteDay}
             />
     
           </>

@@ -12,7 +12,7 @@ A tiny call sheet web app for a shoot day. No backend and no sign-in.
 - **Copy share link**: the whole sheet is compressed into the URL, so it opens read-only on any phone.
 - **Print** to a clean one-page table.
 - **Paste a scene list** (`12 - INT. KITCHEN - Maya argues with Dev - 09:30`) with a preview before adding. Plain regex, no AI API.
-- **How to create** opens a floating step-by-step guide, and you can keep several shoot days, adding and deleting them (delete asks first).
+- A floating step-by-step guide appears on your first visit, and you can keep several shoot days, adding and deleting them (delete asks first).
 
 ## Run
 Needs Node.js 22.12 or newer.

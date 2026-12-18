@@ -26,3 +26,21 @@ export function saveBook(book: Book): boolean {
     return false;
   }
 }
+
+const TUTORIAL_KEY = 'call-sheet:tutorial-seen';
+
+export function tutorialSeen(): boolean {
+  try {
+    return localStorage.getItem(TUTORIAL_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
+export function markTutorialSeen(): void {
+  try {
+    localStorage.setItem(TUTORIAL_KEY, '1');
+  } catch {
+    // Storage is blocked; the guide will simply show again next time.
+  }
+}
