@@ -112,7 +112,7 @@ export default function App() {
     ? { label: 'Edit a copy', onClick: copyToMine }
     : shared
       ? { label: 'My sheet', onClick: leaveShared }
-      : { label: 'New day', onClick: newDay };
+      : undefined;
 
   const links = [
     { label: isEditing ? 'Shoot day' : 'Overview', onClick: isEditing ? scrollTo('shoot-day') : () => window.scrollTo({ top: 0, behavior: 'smooth' }) },

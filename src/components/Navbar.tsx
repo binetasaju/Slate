@@ -8,7 +8,8 @@ export interface NavAction {
 
 interface Props {
   links: NavAction[];
-  primary: NavAction;
+  /** The button on the right, when there is one. */
+  primary?: NavAction;
   onHome: () => void;
 }
 
@@ -36,7 +37,9 @@ export function Navbar({ links, primary, onHome }: Props) {
         </button>
         <div className="hidden gap-1 md:flex">{links.map(item)}</div>
         <div className="flex justify-end gap-2">
-          <button type="button" className={buttons.dark} onClick={primary.onClick}>{primary.label}</button>
+          {primary && (
+            <button type="button" className={buttons.dark} onClick={primary.onClick}>{primary.label}</button>
+          )}
           <button
             type="button"
             className={`${buttons.dark} md:hidden`}
