@@ -9,17 +9,17 @@ interface Props {
   editing: boolean;
   onSelect: (id: string) => void;
   onToggleEdit: () => void;
-  onDelete: () => void;
+  onAdd: () => void;
 }
 
-export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onDelete }: Props) {
+export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onAdd }: Props) {
   return (
     <section
       aria-label="Shoot days"
       // Same width and padding as what sits below, so the edges line up.
-      className={`mx-auto flex items-center gap-2 pt-4 ${wide ? 'max-w-5xl px-5' : 'max-w-3xl px-4'}`}
+      className={`mx-auto flex flex-wrap items-center justify-end gap-2 pt-4 ${wide ? 'max-w-5xl px-5' : 'max-w-3xl px-4'}`}
     >
-      <ul className="-mx-1 flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
+      <ul className="-mx-1 flex min-w-0 basis-full gap-2 overflow-x-auto p-1 sm:basis-0 sm:grow">
         {book.days.map(({ id, sheet }, i) => (
           <li key={id} className="shrink-0">
             <button
@@ -35,13 +35,9 @@ export function DayPicker({ book, wide, editing, onSelect, onToggleEdit, onDelet
             </button>
           </li>
         ))}
-        <li className="shrink-0">
-          <button type="button" className={`${buttons.ghost} h-full min-h-12 border border-dashed border-white/15`} onClick={onDelete}>
-            Delete this day
-          </button>
-        </li>
       </ul>
       <button type="button" className={`${buttons.dark} shrink-0`} onClick={onToggleEdit}>{editing ? 'Done' : 'Edit'}</button>
+      <button type="button" className={`${buttons.dark} shrink-0`} onClick={onAdd}>New shoot day</button>
     </section>
   );
 }

@@ -6,10 +6,10 @@ interface Props {
   onShare: () => void;
   onPrint: () => void;
   onHelp?: () => void;
-  onNewDay?: () => void;
+  onDeleteDay?: () => void;
 }
 
-export function Footer({ title, onShare, onPrint, onHelp, onNewDay }: Props) {
+export function Footer({ title, onShare, onPrint, onHelp, onDeleteDay }: Props) {
   const wordmark = title.trim() || 'Slate';
   // Phones stack one word per line so the letters stay giant; desktop uses one line.
   const longestWord = Math.max(...wordmark.split(/\s+/).map((w) => w.length));
@@ -21,8 +21,8 @@ export function Footer({ title, onShare, onPrint, onHelp, onNewDay }: Props) {
       <div className="mx-auto grid max-w-sm grid-cols-2 gap-2 px-4 pt-6 sm:flex sm:max-w-none sm:justify-center sm:gap-3">
         <button type="button" className={buttons.dark} onClick={onShare}>Copy share link</button>
         <button type="button" className={buttons.dark} onClick={onPrint}>Print</button>
-        {onNewDay && (
-          <button type="button" className={buttons.dark} onClick={onNewDay}>New shoot day</button>
+        {onDeleteDay && (
+          <button type="button" className={buttons.dark} onClick={onDeleteDay}>Delete this day</button>
         )}
         {onHelp && (
           <button type="button" className={buttons.dark} onClick={onHelp}>How to create</button>

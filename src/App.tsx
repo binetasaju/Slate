@@ -135,7 +135,7 @@ export default function App() {
                   onSelect={(activeId) => setBook({ ...book, activeId })}
                   editing={isEditing}
                   onToggleEdit={() => setEditing(!editing)}
-                  onDelete={deleteDay}
+                  onAdd={newDay}
                 />
               )}
 
@@ -189,6 +189,7 @@ export default function App() {
                   <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
                     <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
                     <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
+                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
                     <button type="button" className={`${buttons.dark} sm:w-48`} onClick={showTutorial}>How to create</button>
                   </div>
                 </div>
@@ -206,7 +207,7 @@ export default function App() {
               onShare={share}
               onPrint={print}
               onHelp={shared ? undefined : showTutorial}
-              onNewDay={shared ? undefined : newDay}
+              onDeleteDay={shared ? undefined : deleteDay}
             />
     
           </>
