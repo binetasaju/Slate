@@ -142,7 +142,7 @@ export default function App() {
                 />
               )}
 
-              {!isEditing && (isEmptySheet(current) ? <div className="h-4" /> : <ShootCard day={current.day} />)}
+              {!isEditing && (isEmptySheet(current) ? hasContent && <div className="h-4" /> : <ShootCard day={current.day} />)}
 
               {shared && (
                 <div className="mx-auto mb-8 flex max-w-xl flex-col items-center gap-3 px-4 text-center">
@@ -159,7 +159,12 @@ export default function App() {
               )}
 
               {!shared && !isEditing && isEmptySheet(sheet) && (
-                <div className="mx-auto mb-8 max-w-xl px-4">
+                <div
+                  // On its own, the card sits in the middle of the screen.
+                  className={`mx-auto max-w-xl px-4 ${
+                    hasContent ? 'mb-8' : 'flex min-h-screen min-h-[100svh] flex-col justify-center'
+                  }`}
+                >
                   <EmptyState title="Start your slate">
                     <p>Add your shoot day, scenes and cast.</p>
                     <div className="mt-4 flex justify-center gap-2">
