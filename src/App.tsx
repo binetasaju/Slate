@@ -131,7 +131,7 @@ export default function App() {
             </div>
           ) : (
             <>
-              {!shared && hasContent && (
+              {!shared && (hasContent || isEditing) && (
                 <DayPicker
                   book={book}
                   wide={isEditing}
@@ -185,7 +185,7 @@ export default function App() {
               )}
 
               {isEditing ? (
-                <div className="mx-auto max-w-5xl px-5 pt-4">
+                <div className="mx-auto max-w-5xl px-5 pt-4 motion-safe:animate-fade-in">
                   <div className="grid items-start gap-6 lg:grid-cols-2">
                     <Editor key={book.activeId} sheet={sheet} onChange={(next) => setBook(updateActive(book, next))} editRequest={editRequest} onEditStarted={clearEditRequest} />
                     {/* After the form in the page, so phones show the form first. */}
@@ -193,23 +193,15 @@ export default function App() {
                       aria-label="Preview"
                       className="min-w-0 lg:sticky lg:top-4 lg:order-first lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto"
                     >
-                      {isEmptySheet(sheet) ? (
-                        <EmptyState title="Your call sheet will appear here">Start typing to see it.</EmptyState>
-                      ) : (
-                        <>
-                          <ShootCard day={sheet.day} compact />
-                          <Timeline sheet={sheet} compact actions={rowActions} />
-                        </>
-                      )}
+                      <ShootCard day={sheet.day} compact />
+                      <Timeline sheet={sheet} compact actions={rowActions} />
                     </section>
                   </div>
-                  {hasContent && (
-                    <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
-                      <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
-                      <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
-                        <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
-                    </div>
-                  )}
+                  <div id="share" className="mt-8 flex flex-col justify-center gap-3 border-t border-white/10 py-8 sm:flex-row">
+                    <button type="button" className={`${buttons.primary} sm:w-48`} onClick={print}>Print</button>
+                    <button type="button" className={`${buttons.dark} sm:w-48`} onClick={share}>Copy share link</button>
+                      <button type="button" className={`${buttons.dark} sm:w-48`} onClick={deleteDay}>Delete this day</button>
+                  </div>
                 </div>
               ) : (
                 (shared || !isEmptySheet(sheet)) && <Timeline sheet={current} />
